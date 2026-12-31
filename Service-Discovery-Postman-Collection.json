@@ -1,0 +1,138 @@
+{
+  "info": {
+    "_postman_id": "8d95c3e2-3d8b-4f2c-9a7b-2e7f0b3b6d11",
+    "name": "Service Discovery - Eureka, Inventory, Order and Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Ready-to-run requests for the four Spring Boot services. Start Eureka, Inventory, Order, then API Gateway before running gateway requests."
+  },
+  "variable": [
+    {
+      "key": "eurekaUrl",
+      "value": "http://localhost:8761"
+    },
+    {
+      "key": "inventoryUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "orderUrl",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "gatewayUrl",
+      "value": "http://localhost:9090"
+    }
+  ],
+  "item": [
+    {
+      "name": "Eureka Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{eurekaUrl}}/",
+        "description": "Expected response: Eureka dashboard HTML page\nNo request body required."
+      },
+      "response": []
+    },
+    {
+      "name": "Inventory - Available",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{inventoryUrl}}/inventory/50",
+        "description": "Expected response: AVAILABLE\nNo request body required."
+      },
+      "response": []
+    },
+    {
+      "name": "Inventory - Out of Stock",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{inventoryUrl}}/inventory/150",
+        "description": "Expected response: OUT_OF_STOCK\nNo request body required."
+      },
+      "response": []
+    },
+    {
+      "name": "Inventory - Invalid ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{inventoryUrl}}/inventory/0",
+        "description": "Expected response: INVALID PRODUCT ID\nNo request body required."
+      },
+      "response": []
+    },
+    {
+      "name": "Order - Place Order",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{orderUrl}}/order/50",
+        "description": "Expected response: ORDER PLACED\nNo request body required."
+      },
+      "response": []
+    },
+    {
+      "name": "Order - Out of Stock",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{orderUrl}}/order/150",
+        "description": "Expected response: OUT_OF_STOCK\nNo request body required."
+      },
+      "response": []
+    },
+    {
+      "name": "Order - Invalid Product ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{orderUrl}}/order/0",
+        "description": "Expected response: INVALID PRODUCT ID\nNo request body required."
+      },
+      "response": []
+    },
+    {
+      "name": "Gateway - Inventory Available",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{gatewayUrl}}/inventory/50",
+        "description": "Expected response: AVAILABLE\nNo request body required."
+      },
+      "response": []
+    },
+    {
+      "name": "Gateway - Inventory Out of Stock",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{gatewayUrl}}/inventory/150",
+        "description": "Expected response: OUT_OF_STOCK\nNo request body required."
+      },
+      "response": []
+    },
+    {
+      "name": "Gateway - Place Order",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{gatewayUrl}}/order/50",
+        "description": "Expected response: ORDER PLACED\nNo request body required."
+      },
+      "response": []
+    },
+    {
+      "name": "Gateway - Order Out of Stock",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{gatewayUrl}}/order/150",
+        "description": "Expected response: OUT_OF_STOCK\nNo request body required."
+      },
+      "response": []
+    }
+  ]
+}
